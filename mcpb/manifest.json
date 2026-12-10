@@ -1,0 +1,83 @@
+{
+  "manifest_version": "0.4",
+  "name": "taglinc-gtm-mcp",
+  "display_name": "TagLinc GTM",
+  "version": "0.1.0",
+  "description": "Audit, edit and (with your approval) publish Google Tag Manager containers. Local-first, your own Google login.",
+  "long_description": "Open-source MCP server for Google Tag Manager by TagLinc. Read-only by default; optional write and publish tools always preview changes and need your approval. After installing, connect Google with `taglinc-gtm-mcp auth login` (see the documentation), or enable demo mode to try it without an account. Not affiliated with Google.",
+  "author": {
+    "name": "TagLinc",
+    "url": "https://taglinc.com"
+  },
+  "homepage": "https://taglinc.com",
+  "documentation": "https://github.com/mdarkhan/taglinc-gtm-mcp#readme",
+  "support": "https://github.com/mdarkhan/taglinc-gtm-mcp/issues",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mdarkhan/taglinc-gtm-mcp"
+  },
+  "license": "MIT",
+  "keywords": [
+    "google-tag-manager",
+    "gtm",
+    "tracking",
+    "mcp"
+  ],
+  "server": {
+    "type": "uv",
+    "entry_point": "src/taglinc_gtm_mcp/__main__.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "taglinc-gtm-mcp"
+      ],
+      "env": {
+        "TAGLINC_GTM_DEFAULT_CONTAINER": "${user_config.default_container}",
+        "TAGLINC_GTM_CAPABILITIES": "${user_config.capabilities}",
+        "TAGLINC_GTM_PROFILE": "${user_config.profile}",
+        "TAGLINC_GTM_DEMO": "${user_config.demo}"
+      }
+    }
+  },
+  "user_config": {
+    "default_container": {
+      "type": "string",
+      "title": "Default container",
+      "description": "accounts/<id>/containers/<id> or a public ID like GTM-XXXXXX, used when a request doesn't name one (optional).",
+      "required": false,
+      "default": ""
+    },
+    "capabilities": {
+      "type": "string",
+      "title": "Enabled tool groups",
+      "description": "read,analyze is read-only. Add create, update, delete or publish to allow previewed changes that you approve.",
+      "required": false,
+      "default": "read,analyze"
+    },
+    "profile": {
+      "type": "string",
+      "title": "Credential profile",
+      "description": "Profile name used with `taglinc-gtm-mcp auth login`.",
+      "required": false,
+      "default": "default"
+    },
+    "demo": {
+      "type": "boolean",
+      "title": "Demo mode",
+      "description": "Serve a synthetic demo container instead of your Google Tag Manager account.",
+      "required": false,
+      "default": false
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ]
+  }
+}

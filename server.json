@@ -1,0 +1,49 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mdarkhan/taglinc-gtm-mcp",
+  "title": "TagLinc GTM",
+  "description": "Audit, edit and (with your approval) publish Google Tag Manager containers. Local-first.",
+  "websiteUrl": "https://taglinc.com",
+  "repository": {
+    "url": "https://github.com/mdarkhan/taglinc-gtm-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "taglinc-gtm-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TAGLINC_GTM_DEFAULT_CONTAINER",
+          "description": "Default container (accounts/<id>/containers/<id> or GTM-XXXXXX) used when a tool call doesn't name one.",
+          "isRequired": false
+        },
+        {
+          "name": "TAGLINC_GTM_CAPABILITIES",
+          "description": "Enabled tool groups. Writes are off unless you add create, update, delete or publish.",
+          "isRequired": false,
+          "default": "read,analyze"
+        },
+        {
+          "name": "TAGLINC_GTM_PROFILE",
+          "description": "Credential profile created with `taglinc-gtm-mcp auth login`.",
+          "isRequired": false,
+          "default": "default"
+        },
+        {
+          "name": "TAGLINC_GTM_DEMO",
+          "description": "Set to 1 to serve synthetic demo data without a Google account.",
+          "isRequired": false,
+          "default": "0"
+        }
+      ]
+    }
+  ]
+}
