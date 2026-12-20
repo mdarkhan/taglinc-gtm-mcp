@@ -47,6 +47,7 @@ and the project uses [Semantic Versioning](https://semver.org/).
   resource-server mode, native approval dialogs, redacting stderr logging.
 
 ### Fixed
+- In HTTP mode, uvicorn's access log went to stdout; all uvicorn logs now go to stderr.
 - Meta Pixel audit: recognise tags made from Community Template Gallery templates
   (`cvt_<galleryTemplateId>`) and the gallery owner, and resolve pixel IDs held in Constant
   variables (found in the real API test).
